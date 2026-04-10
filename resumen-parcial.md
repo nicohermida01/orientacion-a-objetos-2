@@ -14,13 +14,13 @@ Los patrones de diseño son soluciones reutilizables a problemas comunes en el d
 
 El patrón Adapter permite que dos interfaces incompatibles colaboren. Actúa como un intermediario entre dos sistemas, traduciendo las solicitudes de uno al otro. Se tiene un cliente que ejecuta metodos de clases bien definidas, pero se quiere usar una clase que no cumple con la interfaz esperada por el cliente. El Adapter utiliza la interfaz que espera el cliente y dentro de sus metodos llama a los métodos de la clase que se quiere adaptar.
 
-<img src="./adapter.png" alt="Diagrama de Adapter" width="700"/>
+<img src="./resumen-parcial/adapter.png" alt="Diagrama de Adapter" width="700"/>
 
 ## Template Method
 
 El patrón Template Method define el esqueleto de un algoritmo en una operación, delegando algunos pasos a subclases. Permite que las subclases redefinan ciertos pasos de un algoritmo sin cambiar su estructura. Ejemplo: una clase abstracta define un método plantilla que contiene la estructura del algoritmo, dentro de este metodo plantilla se llaman a los metodos que forman los "pasos" del algoritmo. Algunas de estas operaciones pueden ser abstractas, permitiendo que las subclases las implementen según sus necesidades. Se utiliza cuando hay ciertas partes de un algoritmo que se necesita variar, entonces esa logica aparte es implementada en las subclases.
 
-<img src="./template-method.png" alt="Diagrama de Template Method" width="700"/>
+<img src="./resumen-parcial/template-method.png" alt="Diagrama de Template Method" width="700"/>
 
 ## Strategy
 
@@ -28,7 +28,7 @@ El patrón Strategy permite definir una familia de algoritmos, encapsular cada u
 
 Ejemplo: Una clase Context que tiene una referencia a una estrategia (interfaz). El context dentro de sus metodos ejecuta los metodos de la estrategia. Como todas las estrategias implementan la misma interfaz, el context puede ejecutar cualquier estrategia que se le asigne. Entonces en tiempo de ejecucion, se puede cambiar la estrategia que tiene como referencia el context. Para esto, el cliente debe conocer todas las estrategias disponibles para poder asignarselas al context.
 
-<img src="./strategy.png" alt="Diagrama de Strategy" width="700"/>
+<img src="./resumen-parcial/strategy.png" alt="Diagrama de Strategy" width="700"/>
 
 ## State
 
@@ -38,7 +38,7 @@ Ejemplo: Una clase Context (objeto principal) es seteado por un cliente con un e
 
 Es crucial entender que, a diferencia del patron Strategy, en el patron State, los estados cambian por si mismos, no por el cliente. Cuando el context ejecuta un metodo del estado actual, este estado tiene una referencia al context para poder cambiar el estado luego de ejecutar su logica. Por ende, un estado debe conocer todos los estados que salen de el para poder cambiarlos.
 
-<img src="./state.png" alt="Diagrama de State" width="700"/>
+<img src="./resumen-parcial/state.png" alt="Diagrama de State" width="700"/>
 
 ## Composite
 
@@ -48,7 +48,7 @@ Ejemplo: Una interfaz Component define operaciones comunes para hojas y contened
 
 Al ejecutar un metodo en un objeto raiz de la jerarquia, este puede propagar la llamada a todos sus hijos, permitiendo operaciones recursivas en toda la estructura.
 
-<img src="./composite.png" alt="Diagrama de Composite" width="700"/>
+<img src="./resumen-parcial/composite.png" alt="Diagrama de Composite" width="700"/>
 
 ## Builder
 
@@ -56,7 +56,7 @@ El patrón Builder permite construir objetos complejos paso a paso. Se utiliza p
 
 Ejemplo: Se quiere construir un objeto complejo (Producto) que tiene varios componentes (parteA, parteB, parteC). Se define una clase abstracta Builder que tiene metodos para construir cada parte del Producto. Luego, se crean clases concretas de Builder que implementan estos metodos para construir diferentes versiones del Producto, como Producto1 y Producto2, que tienen diferentes valores para sus partes. La clase Director utiliza un Builder para construir el Producto siguiendo una secuencia específica de pasos. El cliente puede elegir qué tipo de Builder utilizar para crear diferentes representaciones del Producto. Por ende el cliente debe conocer las diferentes clases concretas de Builder para poder elegir cual setearle al Director.
 
-<img src="./builder.png" alt="Diagrama de Builder" width="700"/>
+<img src="./resumen-parcial/builder.png" alt="Diagrama de Builder" width="700"/>
 
 ## Decorator
 
@@ -64,13 +64,13 @@ El patrón Decorator permite agregar responsabilidades adicionales a un objeto d
 
 Ejemplo: Se tiene un objeto original (Componente) al cual se le quiere agregar funcionalidades adicionales, o no, según se necesite, sin alterar su estructura. Se define una interfaz Componente que tiene los metodos que se quieren ejecutar. Luego, se crea una clase concreta de Componente (ComponenteConcreto) que implementa estos metodos. Para agregar funcionalidades adicionales, se crean clases Decorador que implementan la misma interfaz Componente y tienen una referencia al Componente que envuelven. Entonces se pueden ir agregando decoradores al Componente original para extender su funcionalidad de manera dinámica. Cada decorador agrega su propia logica antes o despues de llamar a los metodos del Componente que envuelve.
 
-<img src="./decorator.png" alt="Diagrama de Decorator" width="700"/>
+<img src="./resumen-parcial/decorator.png" alt="Diagrama de Decorator" width="700"/>
 
 ## Proxy
 
 El patrón Proxy proporciona un sustituto o representante de un objeto para controlar el acceso a él. Se utiliza para agregar una capa de control sobre el acceso a un objeto, permitiendo realizar acciones adicionales antes o después de acceder al objeto real. Se tiene una interfaz común para el objeto real y el proxy. El proxy contiene una referencia al objeto real y puede realizar acciones adicionales antes o después de delegar las llamadas al objeto real.
 
-<img src="./proxy.png" alt="Diagrama de Proxy" width="700"/>
+<img src="./resumen-parcial/proxy.png" alt="Diagrama de Proxy" width="700"/>
 
 ## Factory Method
 
@@ -78,7 +78,7 @@ El patrón Factory Method se utiliza para abstraer la creación de objetos, en v
 
 Este patrón define una clase abstracta que define el factory method el cual devuelve un objeto con una interfaz común. Luego, se crean clases concretas que implementan este factory method para instanciar diferentes tipos de objetos basados en esa interfaz común.
 
-<img src="./factory-method.png" alt="Diagrama de Factory Method" width="700"/>
+<img src="./resumen-parcial/factory-method.png" alt="Diagrama de Factory Method" width="700"/>
 
 ## Type Object
 
@@ -86,7 +86,7 @@ El patrón Type Object permite definir tipos de objetos en tiempo de ejecución 
 
 Ejemplo: Se tiene una clase Type que define propiedades como nombre, comportamientoA, comportamientoB. Luego, se crean instancias de Type para representar diferentes tipos de objetos, como Tipo1 y Tipo2, cada uno con sus propias propiedades y comportamientos. Finalmente, cuando se crea el objeto principal (Objeto), se le asigna un Type específico, y el objeto puede utilizar las propiedades y comportamientos definidos en ese Type.
 
-<img src="./type-object.png" alt="Diagrama de Type Object" width="700"/>
+<img src="./resumen-parcial/type-object.png" alt="Diagrama de Type Object" width="700"/>
 
 # Code Smells
 
